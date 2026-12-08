@@ -100,11 +100,13 @@ automatically; do not re-use one.
 Shipping or version-bumping an AI asset (skill, plugin, MCP, script, artifact) means
 appending its build event in the same change -- Rule 14 made mechanical. From a clone
 of `CFOforIT/cfoforit-claude-plugins`, run `tools/append_build_event.py` to validate
-and queue the event in `inventory/build-events/pending.jsonl`; CI fails a skill
-version bump that arrives without one. Steve's machine drains the queue into the
-canonical `AI_Build_Manifest.jsonl` (see `jarvis-context-mcp` in `cfoforit-mcps`);
-never write to the manifest directly from a session, and never delete a line from
-`pending.jsonl` or `drained.jsonl` -- both are append-only.
+and queue the event as one new file in `inventory/build-events/pending/`; CI fails a
+skill version bump that arrives without one. One file per event is what keeps two open
+pull requests from conflicting, so never append to `pending.jsonl`: it is read-only
+since 2026-12-04, and still read. Steve's machine drains the queue into the canonical
+`AI_Build_Manifest.jsonl` (see `jarvis-context-mcp` in `cfoforit-mcps`); never write
+to the manifest directly from a session, never delete a line from `pending.jsonl` or
+`drained.jsonl` (both are append-only), and never delete an event file.
 
 If your change alters the asset roster itself -- a skill added, renamed, or retired --
 update `public/topology.html` in `CFOforIT/jarvis-mobile-hosting` in the same change
