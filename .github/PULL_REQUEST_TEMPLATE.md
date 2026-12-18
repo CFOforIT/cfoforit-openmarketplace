@@ -6,6 +6,12 @@
 
 <!-- The problem this fixes. If it fixes a drift, name what drifted from what. -->
 
+## Issues
+
+<!-- Fixes #123 for each issue this resolves; GitHub closes it on merge.
+     Issue in another repo: Fixes CFOforIT/cfoforit-claude-plugins#123.
+     Client portal fixes: Refs #123, so it stays open until the verifier confirms. -->
+
 ## Standards Check
 
 <!-- Required. `pass` / `partial` / `fail`, citing the charter rules that applied.
